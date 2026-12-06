@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Заставка «Перец» — редактор</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&display=swap">
+<style>
+:root{--bg:#f3f3f5;--sf:#fff;--tx:#18181b;--mu:#6c6c78;--ln:#dcdce2;--ac:#e0140d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141416;--sf:#1e1e22;--tx:#f2f2f4;--mu:#9b9ba8;--ln:#2f2f36}}
+:root[data-theme="dark"]{--bg:#141416;--sf:#1e1e22;--tx:#f2f2f4;--mu:#9b9ba8;--ln:#2f2f36}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1240px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:16px;align-items:start}
+@media(max-width:880px){.w{grid-template-columns:1fr}}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
+h1{font-size:26px;margin:0}
+h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:0 0 10px}
+.c{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}
+.st{background:#000;border-radius:10px;overflow:hidden;aspect-ratio:16/9}
+canvas{display:block;width:100%;height:100%}
+.ct{display:flex;gap:10px;align-items:center;margin-top:10px}
+.ct input[type=range]{flex:1;accent-color:var(--ac);min-width:0}
+button,.bt{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;display:inline-block}
+.g{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+button:disabled{opacity:.5;cursor:default}
+label.f{display:block;margin:0 0 10px;color:var(--mu);font-size:13px}
+input[type=text],select{width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cc{display:flex;align-items:center;gap:8px;font-size:14px}
+input[type=color]{width:38px;height:30px;padding:0;border:1px solid var(--ln);border-radius:6px;background:none}
+.m{color:var(--mu);font-size:13px;margin:8px 0 0}
+header .m,.rw .m{margin:0}
+.rw{display:flex;justify-content:space-between;align-items:baseline}
+input[type=file]{display:none}
+.bs{display:flex;gap:8px;flex-wrap:wrap}
+</style></head><body>
+<div class="w">
+<header><h1>Заставка «Перец»</h1><span class="m">Обработка на устройстве</span></header>
+<main><div class="c">
+<div class="rw"><h2>Предпросмотр</h2><span class="m" id="rl">1920 × 1080 / 16:9</span></div>
+<div class="st"><canvas id="cv" width="1280" height="720"></canvas></div>
+<div class="ct"><button id="rp" title="Заново">↻</button><input type="range" id="sc" min="0" max="1" step="0.001" value="0"><span class="m" id="tm" style="margin:0;min-width:56px">0,00 с</span><label class="cc"><input type="checkbox" id="sn" checked> Звук</label></div>
+</div></main>
+<aside>
+<div class="c"><h2>Содержание</h2>
+<label class="f">Надпись<input type="text" id="ti" maxlength="14"></label>
+<label class="f">Текст плашки<input type="text" id="pl" maxlength="40"></label>
+<label class="f">Эмблема<select id="em"><option value="pepper">Перчик</option><option value="none">Без эмблемы</option><option value="svg">Свой SVG</option></select></label>
+<div class="bs"><label class="bt g">Загрузить свой SVG<input type="file" id="fv" accept=".svg,image/svg+xml"></label><label class="bt g">Загрузить шрифт<input type="file" id="ff" accept=".ttf,.otf,.woff,.woff2"></label><button class="g" id="rst">Сбросить</button></div>
+<p class="m" id="fst"></p></div>
+<div class="c"><h2>Цвета</h2><div class="g2" id="cg"></div>
+<div class="bs" style="margin-top:12px"><button class="g" id="sv">Скачать настройки</button><label class="bt g">Открыть настройки<input type="file" id="ld" accept=".json,application/json"></label></div></div>
+<div class="c"><h2>Экспорт видео</h2>
+<div class="g2">
+<label class="f">Формат<select id="fm"><option value="mp4">MP4</option><option value="webm">WebM</option></select></label>
+<label class="f">Разрешение<select id="rz"><option value="1920x1080">1920 × 1080</option><option value="1280x720">1280 × 720</option><option value="854x480">854 × 480</option></select></label>
+<label class="f">Длительность<select id="du"><option value="3">3 с</option><option value="5" selected>5 с</option><option value="7">7 с</option><option value="10">10 с</option></select></label>
+<label class="f">Частота кадров<select id="fp"><option value="25">25 кадр/с</option><option value="30">30 кадр/с</option><option value="50">50 кадр/с</option><option value="60">60 кадр/с</option></select></label>
+</div>
+<button id="ex" style="width:100%">Скачать видео ↓</button>
+<p class="m" id="xs">Запись идёт в реальном времени — не переключайте вкладку.</p></div>
+</aside></div>
+<script>
+const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3),eb=x=>{x=cl(x)-1;return 1+2.70158*x*x*x+1.70158*x*x};
+const CL={bg:'Фон',pepper:'Эмблема',stem:'Черенок',plate:'Плашка',text:'Текст',glow:'Засветка'};
+const D0={title:'ПЕРЕЦ',plate:'ТЕЛЕКАНАЛ',emb:'pepper',svg:'',c:{bg:'#d4130d',pepper:'#ffffff',stem:'#7ac943',plate:'#141416',text:'#ffffff',glow:'#ffcf7a'}};
+let S=structuredClone(D0),W=1280,H=720,D=5,img=null,pf=false,run=0,busy=false,AC,mg;
+const cv=$('#cv'),cx=cv.getContext('2d');
+const BODY=new Path2D('M20 30C28 18 56 18 76 44C88 60 92 78 96 94C78 88 60 82 44 68C30 56 16 44 20 30Z'),
+STEM=new Path2D('M17 33C13 21 20 8 35 4L39 13C31 15 31 21 35 24C28 23 21 26 17 33Z');
+const F=z=>`${pf?400:800} ${z}px "PepperScreen",Rubik,sans-serif`;
+$('#cg').innerHTML=Object.entries(CL).map(([k,v])=>`<label class="cc"><input type="color" data-k="${k}"> ${v}</label>`).join('');
+
+function draw(t){
+ const c=S.c,o=cl((t-(D-.5))/.5),hasE=S.emb==='pepper'||(S.emb==='svg'&&img),wy=hasE?720:500,py=hasE?880:690;
+ cx.setTransform(W/1920,0,0,H/1080,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+ cx.fillStyle=c.bg;cx.fillRect(0,0,1920,1080);
+ let g=cx.createRadialGradient(960,540,150,960,540,1150);g.addColorStop(0,'rgba(255,255,255,.1)');g.addColorStop(1,'rgba(0,0,0,.35)');cx.fillStyle=g;cx.fillRect(0,0,1920,1080);
+ if(hasE){
+  const k=eb((t-.15)/.7),gy=420;
+  cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=eo((t-.2)/.6)*(.5+.12*Math.sin(t*4))*(1-o);
+  g=cx.createRadialGradient(960,gy,0,960,gy,520);g.addColorStop(0,c.glow);g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(0,0,1920,1080);cx.restore();
+  cx.save();cx.translate(960,gy);cx.rotate((1-k)*-.9+Math.sin(t*2)*.03);const s=k*(1+.03*Math.sin(t*3));cx.scale(s,s);cx.globalAlpha=cl(k*2)*(1-o);
+  if(S.emb==='pepper'){cx.scale(4.2,4.2);cx.translate(-55,-50);cx.fillStyle=c.pepper;cx.fill(BODY);cx.fillStyle=c.stem;cx.fill(STEM)}
+  else{const iw=img.naturalWidth||300,ih=img.naturalHeight||300,r=Math.min(420/iw,420/ih);cx.drawImage(img,-iw*r/2,-ih*r/2,iw*r,ih*r)}
+  cx.restore();
+ }
+ cx.textBaseline='middle';cx.textAlign='left';
+ cx.font=F(200);let fs=200;const w0=cx.measureText(S.title).width;if(w0>1700)fs=200*1700/w0;cx.font=F(fs);
+ const L=[...S.title],ws=L.map(l=>cx.measureText(l).width),sp=fs*.04,tot=ws.reduce((a,b)=>a+b+sp,-sp);let x=960-tot/2;
+ cx.fillStyle=c.text;
+ L.forEach((l,i)=>{const k=eb((t-.8-i*.07)/.45);cx.globalAlpha=cl(k*2)*(1-o);cx.fillText(l,x,wy+(1-k)*140);x+=ws[i]+sp});
+ const pk=eo((t-1.5)/.5);
+ if(S.plate&&pk>0){
+  cx.font=F(64);const pw=cx.measureText(S.plate).width+130,px=960-pw/2;
+  cx.save();cx.globalAlpha=1-o;cx.beginPath();cx.roundRect(px,py-55,pw*pk,110,16);cx.fillStyle=c.plate;cx.fill();cx.clip();
+  cx.fillStyle=c.text;cx.textAlign='center';cx.globalAlpha=(1-o)*cl(pk*1.5-.3);cx.fillText(S.plate,960,py+4);cx.restore();
+ }
+ const sk=(t-1)/.8;
+ if(sk>0&&sk<1){
+  cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=.6*Math.sin(sk*Math.PI)*(1-o);cx.transform(1,0,-.3,1,0,0);
+  const x0=-200+sk*2600;g=cx.createLinearGradient(x0-260,0,x0+260,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,c.glow);g.addColorStop(1,'rgba(0,0,0,0)');
+  cx.fillStyle=g;cx.fillRect(x0-260,0,520,1080);cx.restore();
+ }
+}
+
+const AX=()=>AC||(AC=new(window.AudioContext||window.webkitAudioContext)());
+function snd(ac,d,a){
+ const T=(f1,f2,du,v,ty,at)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f1,a+at);o.frequency.exponentialRampToValueAtTime(f2,a+at+du);g.gain.setValueAtTime(v,a+at);g.gain.exponentialRampToValueAtTime(.001,a+at+du);o.connect(g).connect(d);o.start(a+at);o.stop(a+at+du+.1)};
+ const b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;
+ const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=b;f.type='bandpass';f.Q.value=1.2;
+ f.frequency.setValueAtTime(250,a);f.frequency.exponentialRampToValueAtTime(5000,a+.6);
+ g.gain.setValueAtTime(.001,a);g.gain.exponentialRampToValueAtTime(.5,a+.4);g.gain.exponentialRampToValueAtTime(.001,a+.7);
+ n.connect(f).connect(g).connect(d);n.start(a);
+ T(260,50,.35,.7,'sine',.5);
+ for(let i=0;i<S.title.length;i++)T(900+i*60,500,.08,.08,'square',.8+i*.07);
+ T(880,880,.9,.18,'triangle',1.5);T(1320,1320,1.1,.15,'triangle',1.58);
+}
+
+const fm2=t=>t.toFixed(2).replace('.',',')+' с',it=()=>Math.min(2.6,D-.6);
+function tick(t){$('#sc').value=t/D;$('#tm').textContent=fm2(t);if(busy)$('#xs').textContent='Запись: '+t.toFixed(1).replace('.',',')+' из '+D+' с'}
+function halt(){run++;if(mg){mg.disconnect();mg=null}}
+function go(dest,done){
+ halt();const id=run,st=performance.now();
+ if($('#sn').checked){const a=AX();a.resume();mg=a.createGain();mg.connect(dest||a.destination);snd(a,mg,a.currentTime+.05)}
+ (function f(){if(id!==run)return;const t=Math.min((performance.now()-st)/1000,D);draw(t);tick(t);if(t<D)requestAnimationFrame(f);else done&&done()})();
+}
+function rd(){if(busy)return;halt();draw(it());tick(it())}
+function setSize(w,h){W=w;H=h;cv.width=w;cv.height=h}
+
+async function save(data,name){
+ const d=window.claude?await claude.use('downloads').catch(()=>null):null;
+ if(!d){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;a.click();return}
+ try{await d.save({filename:name,data})}catch(e){return e.code==='declined'?'Сохранение отменено.':'Не удалось сохранить файл ('+(e.code||'ошибка')+').'}
+}
+async function ex(){
+ const f=$('#fm').value,[w,h]=$('#rz').value.split('x').map(Number),fps=+$('#fp').value;
+ const ts=f==='mp4'?['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4']:['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+ const mt=window.MediaRecorder&&ts.find(t=>MediaRecorder.isTypeSupported(t));
+ if(!mt){$('#xs').textContent='Этот браузер не умеет записывать '+f.toUpperCase()+'. Выберите другой формат.';return}
+ halt();busy=true;$('#ex').disabled=true;setSize(w,h);draw(0);
+ const s=cv.captureStream(fps);let dest=null;
+ if($('#sn').checked){dest=AX().createMediaStreamDestination();s.addTrack(dest.stream.getAudioTracks()[0])}
+ const r=new MediaRecorder(s,{mimeType:mt,videoBitsPerSecond:w>1280?14e6:8e6}),ch=[];
+ r.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ r.onstop=async()=>{busy=false;setSize(1280,720);$('#ex').disabled=false;$('#xs').textContent='Сохраняю файл…';
+  const m=await save(new Blob(ch,{type:mt}),'peretz-bumper.'+f);$('#xs').textContent=m||'Готово.';rd()};
+ r.start();go(dest,()=>setTimeout(()=>r.stop(),300));
+}
+
+function setSvg(txt){S.svg=txt;const i=new Image();i.onload=()=>{img=i;rd()};i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(txt)}
+function fst(){$('#fst').textContent=pf?'Шрифт PepperScreen подключён.':'Шрифт PepperScreen не найден — пока используется запасной Rubik. Загрузите файл шрифта кнопкой выше.'}
+function sync(){$('#ti').value=S.title;$('#pl').value=S.plate;$('#em').value=S.emb;document.querySelectorAll('[data-k]').forEach(i=>i.value=S.c[i.dataset.k]);rd()}
+
+$('#ti').oninput=e=>{S.title=e.target.value;rd()};
+$('#pl').oninput=e=>{S.plate=e.target.value;rd()};
+$('#em').onchange=e=>{S.emb=e.target.value;rd()};
+$('#cg').oninput=e=>{S.c[e.target.dataset.k]=e.target.value;rd()};
+$('#rst').onclick=()=>{S=structuredClone(D0);img=null;sync()};
+$('#rp').onclick=()=>{if(!busy)go()};
+$('#sc').oninput=e=>{if(busy)return;halt();const t=e.target.value*D;draw(t);$('#tm').textContent=fm2(t)};
+$('#du').onchange=e=>{D=+e.target.value;rd()};
+$('#rz').onchange=e=>{$('#rl').textContent=e.target.value.replace('x',' × ')+' / 16:9'};
+$('#ex').onclick=ex;
+$('#fv').onchange=async e=>{const f=e.target.files[0];if(f){setSvg(await f.text());S.emb='svg';$('#em').value='svg'}};
+$('#ff').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{const ff=new FontFace('PepperScreen',await f.arrayBuffer());await ff.load();document.fonts.add(ff);pf=true;fst();rd()}catch{$('#fst').textContent='Не удалось прочитать файл шрифта.'}};
+$('#sv').onclick=async()=>{const m=await save(new Blob([JSON.stringify(S)],{type:'application/json'}),'peretz-bumper.json');if(m)$('#xs').textContent=m};
+$('#ld').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{const j=JSON.parse(await f.text());S={...structuredClone(D0),...j,c:{...D0.c,...j.c}};sync();if(S.svg)setSvg(S.svg)}catch{$('#xs').textContent='Не удалось открыть настройки.'}};
+
+sync();fst();
+document.fonts.load('800 64px Rubik','ПЕРЕЦ').then(rd).catch(()=>{});
+new FontFace('PepperScreen','local("PepperScreen"), local("Pepper Screen")').load().then(f=>{document.fonts.add(f);pf=true;fst();rd()}).catch(()=>{});
+</script></body></html>
