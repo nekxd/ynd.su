@@ -1,0 +1,939 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>^_^</title>
+<link rel="icon" type="image/png" href="oldfav.png">
+<style type="text/css">
+/* =========================================================
+   BASE STYLES (IE6 Compatible)
+   ========================================================= */
+html {
+    min-height: 100%;
+    height: 100%;
+}
+body {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: "Roboto", "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+.page-wrapper {
+    padding: 12px;
+}
+img {
+    border: 0;
+}
+table {
+    border-collapse: collapse;
+}
+
+/* =========================================================
+   HOLO DARK THEME (Default)
+   ========================================================= */
+body.holo-dark {
+    background-color: #1a1e22;
+    background-image: -webkit-linear-gradient(top, #000000, #272d33);
+    background-image: -moz-linear-gradient(top, #000000, #272d33);
+    background-image: -ms-linear-gradient(top, #000000, #272d33);
+    background-image: -o-linear-gradient(top, #000000, #272d33);
+    background-image: linear-gradient(to bottom, #000000, #272d33);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#000000', endColorstr='#272D33');
+    color: #e0e0e0;
+}
+body.holo-dark a {
+    color: #33b5e5;
+    text-decoration: none;
+}
+body.holo-dark a:hover {
+    color: #70d3f8;
+    text-decoration: underline;
+}
+body.holo-dark a:visited {
+    color: #2a9ec9;
+}
+body.holo-dark a:active {
+    color: #00ddff;
+}
+body.holo-dark .kao-banner {
+    background-color: #1f1212;
+    border: 1px solid #ff4444;
+    border-left: 4px solid #ff4444;
+    color: #ffcccc;
+}
+body.holo-dark .kao-banner a {
+    color: #ff7777;
+}
+body.holo-dark .kao-banner-close {
+    background-color: #3b1919;
+    border: 1px solid #ff4444;
+    color: #ffffff;
+}
+body.holo-dark .kao-banner-close:hover {
+    background-color: #ff4444;
+    color: #000000;
+}
+body.holo-dark .holo-action-bar {
+    background-color: #0d1013;
+    border-bottom: 2px solid #33b5e5;
+}
+body.holo-dark .holo-action-bar h1 {
+    color: #ffffff;
+}
+body.holo-dark .holo-theme-btn {
+    background-color: #272d36;
+    border: 1px solid #444f5e;
+    color: #ffffff;
+}
+body.holo-dark .holo-theme-btn:hover {
+    background-color: #384252;
+    border-color: #33b5e5;
+    color: #33b5e5;
+}
+body.holo-dark .holo-tabs {
+    background-color: #111417;
+    border-bottom: 2px solid #22262c;
+}
+body.holo-dark .holo-tab {
+    color: #8c96a0;
+}
+body.holo-dark .holo-tab:hover {
+    color: #ffffff;
+    background-color: #1a1e24;
+}
+body.holo-dark .holo-tab.active {
+    color: #33b5e5;
+    border-bottom: 4px solid #33b5e5;
+    background-color: #161b21;
+}
+body.holo-dark .tab-content {
+    background-color: #121519;
+    border: 1px solid #242a33;
+}
+body.holo-dark .holo-header {
+    color: #33b5e5;
+    border-bottom: 2px solid #33b5e5;
+}
+body.holo-dark .holo-sub-header {
+    color: #ffffff;
+}
+body.holo-dark .device-box {
+    background-color: #171b20;
+    border-left: 3px solid #33b5e5;
+}
+body.holo-dark .link-list li {
+    border-bottom: 1px solid #1c2129;
+    color: #c5cdd5;
+}
+body.holo-dark .link-list li:hover {
+    background-color: #171c23;
+}
+body.holo-dark .fav-letter, body.holo-dark .text-icon {
+    color: #33b5e5;
+}
+body.holo-dark .lastfm-track {
+    background-color: #171b21;
+    border: 1px solid #272f3a;
+}
+body.holo-dark .lastfm-track img {
+    border: 1px solid #33b5e5;
+}
+body.holo-dark .lastfm-artist {
+    color: #ffffff;
+}
+body.holo-dark .banners img {
+    border: 1px solid #1c2128;
+}
+body.holo-dark .banners a:hover img {
+    border: 1px solid #33b5e5;
+}
+body.holo-dark .faero-banner {
+    border: 1px solid #33b5e5;
+}
+body.holo-dark textarea.code-export {
+    background-color: #090c0f;
+    color: #33b5e5;
+    border: 1px solid #28313d;
+}
+body.holo-dark .holo-divider {
+    border-top: 1px solid #22272e;
+}
+
+/* =========================================================
+   HOLO LIGHT THEME
+   ========================================================= */
+body.holo-light {
+    background-color: #e8e8e8;
+    background-image: -webkit-linear-gradient(top, #fbfbfb, #e8e8e8);
+    background-image: -moz-linear-gradient(top, #fbfbfb, #e8e8e8);
+    background-image: -ms-linear-gradient(top, #fbfbfb, #e8e8e8);
+    background-image: -o-linear-gradient(top, #fbfbfb, #e8e8e8);
+    background-image: linear-gradient(to bottom, #fbfbfb, #e8e8e8);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#FBFBFB', endColorstr='#E8E8E8');
+    color: #222222;
+}
+body.holo-light a {
+    color: #0099cc;
+    text-decoration: none;
+}
+body.holo-light a:hover {
+    color: #006699;
+    text-decoration: underline;
+}
+body.holo-light a:visited {
+    color: #551a8b;
+}
+body.holo-light a:active {
+    color: #ff4444;
+}
+body.holo-light .kao-banner {
+    background-color: #ffebee;
+    border: 1px solid #ef5350;
+    border-left: 4px solid #ef5350;
+    color: #b71c1c;
+}
+body.holo-light .kao-banner a {
+    color: #c62828;
+}
+body.holo-light .kao-banner-close {
+    background-color: #ffcdd2;
+    border: 1px solid #ef5350;
+    color: #b71c1c;
+}
+body.holo-light .kao-banner-close:hover {
+    background-color: #ef5350;
+    color: #ffffff;
+}
+body.holo-light .holo-action-bar {
+    background-color: #d6d6d6;
+    border-bottom: 2px solid #33b5e5;
+}
+body.holo-light .holo-action-bar h1 {
+    color: #222222;
+}
+body.holo-light .holo-theme-btn {
+    background-color: #c8c8c8;
+    border: 1px solid #b0b0b0;
+    color: #333333;
+}
+body.holo-light .holo-theme-btn:hover {
+    background-color: #dedede;
+    border-color: #0099cc;
+    color: #0099cc;
+}
+body.holo-light .holo-tabs {
+    background-color: #dfdfdf;
+    border-bottom: 2px solid #c8c8c8;
+}
+body.holo-light .holo-tab {
+    color: #555555;
+}
+body.holo-light .holo-tab:hover {
+    color: #111111;
+    background-color: #e8e8e8;
+}
+body.holo-light .holo-tab.active {
+    color: #0099cc;
+    border-bottom: 4px solid #0099cc;
+    background-color: #ffffff;
+}
+body.holo-light .tab-content {
+    background-color: #ffffff;
+    border: 1px solid #d0d0d0;
+}
+body.holo-light .holo-header {
+    color: #0099cc;
+    border-bottom: 2px solid #0099cc;
+}
+body.holo-light .holo-sub-header {
+    color: #111111;
+}
+body.holo-light .device-box {
+    background-color: #f2f5f8;
+    border-left: 3px solid #0099cc;
+    color: #333333;
+}
+body.holo-light .link-list li {
+    border-bottom: 1px solid #e8e8e8;
+    color: #333333;
+}
+body.holo-light .link-list li:hover {
+    background-color: #f4f6f8;
+}
+body.holo-light .fav-letter, body.holo-light .text-icon {
+    color: #0099cc;
+}
+body.holo-light .lastfm-track {
+    background-color: #f4f6f8;
+    border: 1px solid #d8dce0;
+}
+body.holo-light .lastfm-track img {
+    border: 1px solid #0099cc;
+}
+body.holo-light .lastfm-artist {
+    color: #111111;
+}
+body.holo-light .banners img {
+    border: 1px solid #cccccc;
+}
+body.holo-light .banners a:hover img {
+    border: 1px solid #0099cc;
+}
+body.holo-light .faero-banner {
+    border: 1px solid #0099cc;
+}
+body.holo-light textarea.code-export {
+    background-color: #fafafa;
+    color: #0099cc;
+    border: 1px solid #cccccc;
+}
+body.holo-light .holo-divider {
+    border-top: 1px solid #d8d8d8;
+}
+
+/* =========================================================
+   WIDGETS & LAYOUT (Cross-browser)
+   ========================================================= */
+.kao-banner {
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    overflow: hidden;
+    *zoom: 1;
+}
+.kao-banner a {
+    font-weight: bold;
+    text-decoration: underline;
+}
+.kao-banner-close {
+    float: right;
+    cursor: pointer;
+    padding: 1px 7px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-left: 10px;
+}
+#countdown {
+    font-weight: bold;
+    margin-left: 6px;
+}
+
+.holo-action-bar {
+    padding: 8px 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    *zoom: 1;
+}
+.holo-action-bar h1 {
+    float: left;
+    margin: 0;
+    padding: 0;
+    font-size: 17px;
+    font-weight: normal;
+    line-height: 28px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.holo-theme-btn {
+    float: right;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    margin-top: 1px;
+    text-decoration: none;
+}
+
+.holo-tabs {
+    margin-bottom: 14px;
+    overflow: hidden;
+    *zoom: 1;
+    white-space: nowrap;
+}
+.holo-tab {
+    display: inline-block;
+    *display: inline;
+    *zoom: 1;
+    padding: 9px 15px;
+    font-weight: bold;
+    font-size: 12px;
+    text-transform: uppercase;
+    border-bottom: 4px solid transparent;
+    margin-bottom: -2px;
+}
+.holo-tab:hover {
+    text-decoration: none;
+}
+
+.tab-content {
+    display: none;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+#tab-about {
+    display: block;
+}
+
+.holo-header {
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding-bottom: 3px;
+    margin-top: 18px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+.holo-header-first {
+    margin-top: 0;
+}
+.holo-sub-header {
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+.device-box {
+    padding: 8px 12px;
+    margin-bottom: 10px;
+}
+
+.link-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+.link-list li {
+    padding: 7px 8px;
+    line-height: 20px;
+}
+.fav-icon {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+.fav-letter, .text-icon {
+    display: inline-block;
+    *display: inline;
+    *zoom: 1;
+    width: 16px;
+    text-align: center;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+/* Last.fm (IE6 Safe float layout) */
+.lastfm-track {
+    padding: 6px 8px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    *zoom: 1;
+    clear: both;
+}
+.lastfm-track img {
+    float: left;
+    margin-right: 10px;
+    display: block;
+}
+.lastfm-track-info {
+    margin-left: 45px;
+    line-height: 34px;
+    overflow: hidden;
+}
+.lastfm-artist {
+    font-weight: bold;
+}
+
+/* 88x31 Banners & Friends */
+.faero-banner {
+    float: right;
+    width: 300px;
+    margin-left: 15px;
+    margin-bottom: 15px;
+    display: block;
+}
+.faero-banner img {
+    width: 100%;
+    display: block;
+}
+.banners {
+    margin-top: 8px;
+    overflow: hidden;
+    *zoom: 1;
+}
+.banners a {
+    display: inline-block;
+    *display: inline;
+    *zoom: 1;
+    margin: 2px;
+    vertical-align: middle;
+}
+.banners img {
+    vertical-align: middle;
+}
+textarea.code-export {
+    width: 95%;
+    padding: 6px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    margin-top: 6px;
+    overflow: auto;
+}
+textarea.code-export:focus {
+    outline: none;
+}
+.clearfix {
+    clear: both;
+    height: 1px;
+    overflow: hidden;
+    margin-bottom: -1px;
+}
+.holo-divider {
+    border: 0;
+    margin: 18px 0;
+    clear: both;
+}
+/* =========================================================
+   MOBILE / RESPONSIVE (2026-12)
+   ========================================================= */
+html, body {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+img {
+    max-width: 100%;
+    height: auto;
+}
+a, li, p {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+@media screen and (max-width: 760px) {
+    body {
+        background-attachment: scroll;
+        font-size: 13px;
+    }
+    .page-wrapper {
+        padding: 8px;
+    }
+
+    /* вкладки прокручиваются пальцем вбок, ничего не обрезается */
+    .holo-tabs {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+        padding-bottom: 4px;
+        margin-bottom: 10px;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .holo-tabs::-webkit-scrollbar {
+        display: none;
+    }
+    .holo-tab {
+        padding: 10px 12px;
+        font-size: 11px;
+        letter-spacing: 0;
+    }
+
+    .holo-action-bar {
+        padding: 8px 10px;
+    }
+    .holo-action-bar h1 {
+        float: none;
+        display: block;
+        font-size: 15px;
+        line-height: 22px;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+    }
+    .holo-theme-btn {
+        float: none;
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 9px 12px;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .tab-content {
+        padding: 12px 10px;
+    }
+    .device-box {
+        padding: 8px 10px;
+    }
+
+    .faero-banner {
+        float: none;
+        width: 100%;
+        margin: 0 0 12px 0;
+    }
+
+    .link-list li {
+        padding: 8px 6px;
+        line-height: 22px;
+    }
+    .lastfm-track-info {
+        line-height: 22px;
+    }
+
+    textarea.code-export {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    #tab-projects table {
+        width: 100% !important;
+    }
+    #tab-projects td {
+        display: block;
+        width: auto !important;
+        padding-right: 0 !important;
+    }
+
+    .holo-divider {
+        margin: 14px 0;
+    }
+}
+
+@media screen and (max-width: 400px) {
+    .holo-tab {
+        padding: 10px 9px;
+        font-size: 10px;
+    }
+    .holo-action-bar h1 {
+        font-size: 14px;
+    }
+}
+</style>
+<script type="text/javascript">
+var HOLO_TABS = ['tab-about', 'tab-friends', 'tab-projects', 'tab-donate', 'tab-socials'];
+
+function showTab(tabId) {
+    for (var i = 0; i < HOLO_TABS.length; i++) {
+        var el = document.getElementById(HOLO_TABS[i]);
+        if (el) {
+            el.style.display = 'none';
+        }
+        var navEl = document.getElementById('nav-' + HOLO_TABS[i]);
+        if (navEl) {
+            navEl.className = 'holo-tab';
+        }
+    }
+    var target = document.getElementById(tabId);
+    if (target) {
+        target.style.display = 'block';
+    }
+    var targetNav = document.getElementById('nav-' + tabId);
+    if (targetNav) {
+        targetNav.className = 'holo-tab active';
+        var navWrap = targetNav.parentNode;
+        if (navWrap && navWrap.scrollWidth > navWrap.clientWidth + 4) {
+            var navLeft = targetNav.offsetLeft - (navWrap.clientWidth - targetNav.offsetWidth) / 2;
+            if (navLeft < 0) { navLeft = 0; }
+            navWrap.scrollLeft = navLeft;
+        }
+    }
+    if (window.history && window.history.replaceState) {
+        try {
+            window.history.replaceState(null, '', '#' + tabId);
+        } catch (e) {}
+    }
+    return false;
+}
+
+function showTabFromHash() {
+    var hash = (window.location.hash || '').replace('#', '');
+    if (hash && document.getElementById(hash) && document.getElementById('nav-' + hash)) {
+        showTab(hash);
+    }
+}
+
+function toggleTheme() {
+    var body = document.body;
+    var isDark = (body.className.indexOf('holo-light') === -1);
+    
+    if (isDark) {
+        body.className = 'holo-light';
+        updateThemeUI('light');
+        saveTheme('light');
+    } else {
+        body.className = 'holo-dark';
+        updateThemeUI('dark');
+        saveTheme('dark');
+    }
+}
+
+function updateThemeUI(theme) {
+    var topBtn = document.getElementById('themeTopBtn');
+    if (topBtn) {
+        topBtn.innerHTML = (theme === 'light') ? 'ТЁМНАЯ ТЕМА' : 'СВЕТЛАЯ ТЕМА';
+    }
+}
+
+function saveTheme(theme) {
+    try {
+        if (window.localStorage) {
+            localStorage.setItem('user_holo_theme', theme);
+        }
+    } catch(e) {}
+}
+
+function loadSavedTheme() {
+    try {
+        if (window.localStorage) {
+            var saved = localStorage.getItem('user_holo_theme');
+            if (saved === 'light') {
+                document.body.className = 'holo-light';
+                updateThemeUI('light');
+            }
+        }
+    } catch(e) {}
+}
+
+function copyText(text) {
+    if (window.clipboardData && window.clipboardData.setData) {
+        window.clipboardData.setData("Text", text);
+        alert("Скопировано: " + text);
+        return;
+    }
+    if (window.navigator && window.navigator.clipboard && window.navigator.clipboard.writeText) {
+        window.navigator.clipboard.writeText(text).then(function() {
+            alert("Скопировано: " + text);
+        }, function() {
+            legacyCopy(text);
+        });
+        return;
+    }
+    legacyCopy(text);
+}
+
+function legacyCopy(text) {
+    var tempInput = document.createElement("input");
+    tempInput.style.position = "absolute";
+    tempInput.style.left = "-1000px";
+    tempInput.style.top = "-1000px";
+    tempInput.value = text;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    try {
+        var successful = document.execCommand("copy");
+        if (successful) {
+            alert("Скопировано: " + text);
+        } else {
+            prompt("Скопируйте текст:", text);
+        }
+    } catch (err) {
+        prompt("Скопируйте текст:", text);
+    }
+    document.body.removeChild(tempInput);
+}
+
+function updateCountdown() {
+    var now = new Date();
+    var year = now.getFullYear();
+    var nextYearNewYear = new Date(year + 1, 0, 1, 0, 0, 0);
+    var diff = nextYearNewYear - now;
+
+    if (diff <= 0) {
+        nextYearNewYear = new Date(year + 2, 0, 1, 0, 0, 0);
+        diff = nextYearNewYear - now;
+    }
+
+    var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    var text = days + " д. " + (hours < 10 ? "0" : "") + hours + " ч " + (minutes < 10 ? "0" : "") + minutes + " мин " + (seconds < 10 ? "0" : "") + seconds + " с";
+    var el = document.getElementById('countdown');
+    if (el) {
+        el.innerHTML = text;
+    }
+}
+
+function getXmlHttp() {
+    if (window.XMLHttpRequest) {
+        try { return new XMLHttpRequest(); } catch(e) {}
+    }
+    if (window.ActiveXObject) {
+        var versions = ['MSXML2.XMLHTTP.6.0', 'MSXML2.XMLHTTP.3.0', 'MSXML2.XMLHTTP', 'Microsoft.XMLHTTP'];
+        for (var i = 0; i < versions.length; i++) {
+            try { return new ActiveXObject(versions[i]); } catch(e) {}
+        }
+    }
+    return null;
+}
+
+
+window.onload = function() {
+    loadSavedTheme();
+    showTabFromHash();
+    if (typeof loadLastFm === 'function') {
+        loadLastFm();
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+};
+</script>
+</head>
+<body class="holo-dark">
+
+<div class="page-wrapper">
+    <!-- Holo Warning Alert Banner -->
+    <div class="kao-banner" id="kaoBanner">
+        <button class="kao-banner-close" aria-label="Close" onclick="document.getElementById('kaoBanner').style.display='none'">✕</button>
+        <a href="http://keepandroidopen.org/ru/" target="_blank">android стал закрытой платформой, увы</a>
+    </div>
+
+    <!-- Holo Action Bar Header -->
+    <div class="holo-action-bar">
+        <h1>био Никитки Яндиева</h1>
+        <button type="button" class="holo-theme-btn" id="themeTopBtn" onclick="toggleTheme()">СВЕТЛАЯ ТЕМА</button>
+    </div>
+
+    <!-- Holo Navigation Tabs -->
+    <div class="holo-tabs">
+        <a href="#tab-about" id="nav-tab-about" class="holo-tab active" onclick="return showTab('tab-about');">обо мне</a>
+        <a href="#tab-friends" id="nav-tab-friends" class="holo-tab" onclick="return showTab('tab-friends');">друзья</a>
+        <a href="#tab-projects" id="nav-tab-projects" class="holo-tab" onclick="return showTab('tab-projects');">проекты</a>
+        <a href="#tab-donate" id="nav-tab-donate" class="holo-tab" onclick="return showTab('tab-donate');">пожертвования</a>
+        <a href="#tab-socials" id="nav-tab-socials" class="holo-tab" onclick="return showTab('tab-socials');">соц.сети</a>
+    </div>
+
+    <!-- Tab 1: About -->
+    <div id="tab-about" class="tab-content">
+        <div class="holo-header holo-header-first">обо мне</div>
+        <p>приветствую, как ты уже понял, назвали меня Никитой. родился в маленьком городе Ковров, отроду мне 14 лет, вайбкодер, неудачник по жизни, пинатель херов. начал заниматся ютубом в 2017 году (да, мне было 5 лет) иииии снимал я туда полную хернь из KineMaster. начал увлекатся компами ещё с раннего детства, но история короче длинная. из вкуса в музыке у меня это группа "Kunteynir", шумные и угрожающие выходки, Птицу ЕМЪ, Овсякин, Kanye West. любимый альбом это "Вес" от группы "Kunteynir", а любимая песня из выше упомянутого альбома, а именно "Дало в Ноги (ft. чё)". думаю многое тут написал, всем пока и приятного аппетита мб и спокойной ночи. а ну и др у меня 9 февраля 2012 года. и я ещё кстати создатель таких проектов как soap, larpkate mobile и т. д прочей херни которая вам не интересна.</p>
+        
+        <div class="holo-header">устройства</div>
+        
+        <div class="device-box">
+            <div class="holo-sub-header">[+] системный блок</div>
+            - AMD Ryzen 5 2600<br>
+            - ASUS ROG NVIDIA GeForce GTX 1070 8 GB<br>
+            - 16 GB DDR4 RAM<br>
+            - SSD WD Green M.2 SATA 240 GB<br>
+            - HDD Toshiba 500 GB<br>
+            - SSD XrayDisk SATA 512 GB<br>
+        </div>
+        
+        <div class="device-box">
+            <div class="holo-sub-header">[+] моник</div>
+            - MSI MAG 2K 165 Гц
+        </div>
+        
+        <div class="device-box">
+            <div class="holo-sub-header">[+] переферия</div>
+            - клавиатура: Defender Pro Atomic Core<br>
+            - мышь: после нг <br>
+            - наушники: Defender Triple<br>
+            - колонки: SVEN MS-305<br>
+            - микрофон: Fifine A6
+        </div>
+        
+        <div class="device-box">
+            <div class="holo-sub-header">[+] прочие девайсы</div>
+            - Яндекс Станция Мини 2 с часами<br>
+            - Realme P3 5G (256 GB)<br>
+            - Sony Xperia E3 Dual (4 GB)<br>
+            - iPhone 11 (128 GB)<br>
+            - Samsung S3 (сервер мыла) (16 GB)<br>
+          
+        </div>
+
+    </div>
+
+    <!-- Tab 2: Friends -->
+    <div id="tab-friends" class="tab-content">
+    <a href="https://soap.ynd.su/" target="_blank"><img src="https://soap.ynd.su/assets/img/banners/soap_square.png" alt="soap" width="197" height="170" border="0"></a>
+
+        <div class="holo-header holo-header-first">друзья и крутые чуваки</div>
+        <div class="banners">
+            <a href="http://madebydimas.top" target="_blank"><img src="http://madebydimas.top/button.gif" width="88" height="31" alt=""></a>
+            <a href="http://myslivets.com" target="_blank"><img src="http://myslivets.com/img/button.png" width="88" height="31" alt=""></a>
+            <a href="http://veselcraft.сс/" target="_blank"><img src="http://veselcraft.сс/images/vc.gif" alt=""></a>
+            <a href="https://github.com" target="_blank"><img src="http://madebydimas.top/buttons/github.gif" width="88" height="31" alt=""></a>
+            <a href="http://old.ynd.su/posuda.mp4" target="_blank"><img src="http://old.ynd.su/windows-media-player.gif" width="88" height="31" alt=""></a>
+            <a href="http://runningwithscissors.com" target="_blank"><img src="http://88x31.kate.pet/postal_2.jpg" height="31" alt=""></a>
+            <a href="http://half-life.com" target="_blank"><img src="http://88x31.kate.pet/hl.gif" height="31" alt=""></a>
+            <a href="https://yuno.su" target="_blank"><img src="https://yuno.su/ban/88x31.jpg" height="31" alt="yuno's homepage"></a>
+            <a href="http://firefox.com" target="_blank"><img src="http://88x31.kate.pet/firefox_now.png" height="31" alt=""></a>
+            <a href="http://telegram.org" target="_blank"><img src="http://88x31.kate.pet/telegram-old.gif" height="31" alt=""></a>
+            <a href="http://discord.com" target="_blank"><img src="http://88x31.kate.pet/discord_now_02.gif" height="31" alt=""></a>
+            <a href="http://windows.com" target="_blank"><img src="http://88x31.kate.pet/made_with_windows.gif" height="31" alt=""></a>
+            <a href="http://l-lacker.ru/blackhole/ryzhik/"><img src="http://l-lacker.ru/blackhole/ryzhik/img/banner88x31.gif" width="88" height="31" alt="Рыжик.su" border="0"></a>
+            <a href="http://faero.top/" target="_blank"><img src="http://faero.top/ad/button.gif" alt="faero.top" border="0" width="88" height="31"></a>
+            <a href="https://soap.nekxd.fun/" target="_blank"><img src="https://ynd.su/soap.png" alt="soap.nekxd.fun" width="88" height="31" border="0"></a>
+        </div>
+        
+        <div style="margin-top: 15px;"></div>
+        <ul class="link-list">
+            <li><img src="http://ynd.su/mts.ico" class="fav-icon" alt=""> <a href="http://mts.nekxd.fun/" target="_blank">мтс??</a></li>
+            <li><img src="http://ynd.su/frct.ico" class="fav-icon" alt=""> <a href="https://t.me/faerochat" target="_blank">faerochat</a></li>
+        </ul>
+
+        <hr class="holo-divider">
+        <div class="holo-header">добавьте мои кнопки</div>
+        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+                <td width="50%" valign="top" style="padding-right: 8px;">
+                    <a href="http://ynd.su" target="_blank"><img src="http://old.ynd.su/old.png" width="88" height="31" alt="yandhievru"></a><br>
+                    <textarea rows="2" class="code-export" readonly>&lt;a href="http://ynd.su" target="_blank"&gt;&lt;img src="http://old.ynd.su/old.png" width="88" height="31" alt="yandhievru"&gt;&lt;/a&gt;</textarea>
+                </td>
+            </tr>
+        </table>
+        <div class="clearfix"></div>
+    </div>
+
+    <!-- Tab 3: Projects -->
+    <div id="tab-projects" class="tab-content">
+        <div class="holo-header holo-header-first">проекты</div>
+        <ul class="link-list">
+            <li><img src="http://soap.nekxd.fun/assets/img/favicon.ico" class="fav-icon" alt=""> <a href="http://soap.nekxd.fun/" target="_blank">soap.nekxd.fun</a></li>
+            <li><img src="http://nekxd.fun/favicon.ico" class="fav-icon" alt=""> <a href="http://nekxd.fun" target="_blank">larpkate mobile</a></li>
+        </ul>
+    </div>
+
+    <!-- Tab 4: Donate -->
+    <div id="tab-donate" class="tab-content">
+        <div class="holo-header holo-header-first">пожертвования</div>
+        <ul class="link-list">
+            <li><img src="https://www.google.com/s2/favicons?domain=donationalerts.com" class="fav-icon" alt=""> <a href="https://www.donationalerts.com/r/nekxd" target="_blank">donationalerts</a></li>
+            <li><img src="https://www.google.com/s2/favicons?domain=yoomoney.ru" class="fav-icon" alt=""> yoomoney: <b class="holo-highlight">4100119476531198</b></li>
+        </ul>
+    </div>
+
+    <!-- Tab 5: Socials -->
+    <div id="tab-socials" class="tab-content">
+        <div class="holo-header holo-header-first">соц. сети</div>
+        <ul class="link-list">
+            <li><img src="http://ynd.su/twch.ico" class="fav-icon" alt=""> <a href="https://www.twitch.tv/nekxdd" target="_blank">twitch</a></li>
+            <li><img src="https://www.google.com/s2/favicons?domain=openvk.org" class="fav-icon" alt=""> <a href="https://openvk.org/nxd" target="_blank">openvk</a></li>
+            <li><img src="http://ynd.su/stm.ico" class="fav-icon" alt=""> <a href="https://steamcommunity.com/id/nekichxd" target="_blank">steam</a></li>
+            <li><img src="http://ynd.su/git.ico" class="fav-icon" alt=""> <a href="https://github.com/nekxd/" target="_blank">github</a></li>
+            <li><img src="https://www.google.com/s2/favicons?domain=mrim.su" class="fav-icon" alt=""> <a href="https://mrim.su" target="_blank">mrim.su</a> // <a href="javascript:void(0);" onclick="copyText('nekich@mail.ru')" title="Нажмите, чтобы скопировать">nekich@mail.ru</a></li>
+            <li><img src="https://www.google.com/s2/favicons?domain=vepurovk.fun" class="fav-icon" alt=""> <a href="https://vepurovk.fun/xdd" target="_blank">vepurovk</a></li>
+            <li><img src="http://ynd.su/twitter.ico" class="fav-icon" alt=""> <a href="https://x.com/yandhiev" target="_blank">твиттер</a></li>
+            <li><img src="http://ynd.su/reddit.ico" class="fav-icon" alt=""> <a href="https://www.reddit.com/user/Adept-Boss5061/" target="_blank">реддит</a></li>
+            <li><img src="http://ynd.su/dsc.ico" class="fav-icon" alt=""> <a href="https://discord.gg/rAaKeKxJDm" target="_blank">дискорд</a></li>
+            <li><img src="http://ynd.su/yt.ico" class="fav-icon" alt=""> <a href="https://youtube.com/@yndhv" target="_blank">ютуб</a></li>
+            <li><img src="http://ynd.su/tt.ico" class="fav-icon" alt=""> <a href="https://tiktok.com/@yndhv" target="_blank">тикток</a></li>
+            <li><img src="http://ynd.su/tg.ico" class="fav-icon" alt=""> <a href="https://t.me/addlist/j6ywu8amrGY1NGIy" target="_blank">папка в тг с каналами</a></li>
+            <li><img src="http://soap.ynd.su/assets/img/favicon.ico" class="fav-icon" alt=""> <a href="mailto:nekxd@bk.ru">nekxd@bk.ru</a></li>
+            <li><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Logo_ICQ.svg/960px-Logo_ICQ.svg.png" class="fav-icon" alt=""> KICQ: <b class="holo-highlight">7352248</b></li>
+            <li><img src="http://old.ynd.su/skyp.ico" class="fav-icon" alt=""> skype: <b class="holo-highlight">nekxdd</b></li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>
